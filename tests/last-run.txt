@@ -1,0 +1,93 @@
+
+> stanstead-backend@1.0.0 test
+> node --test tests/*.test.js
+
+TAP version 13
+# Subtest: Stanstead API integration (mock persistence)
+    # Subtest: CORS preflight allows admin PUT and Authorization
+    ok 1 - CORS preflight allows admin PUT and Authorization
+      ---
+      duration_ms: 67.776561
+      type: 'test'
+      ...
+    # Subtest: query form saves full enquiry and document before CRM
+    ok 2 - query form saves full enquiry and document before CRM
+      ---
+      duration_ms: 66.936024
+      type: 'test'
+      ...
+    # Subtest: query form rejects invalid calendar date
+    ok 3 - query form rejects invalid calendar date
+      ---
+      duration_ms: 12.031207
+      type: 'test'
+      ...
+    # Subtest: query form rejects mislabeled attachment
+    ok 4 - query form rejects mislabeled attachment
+      ---
+      duration_ms: 9.001643
+      type: 'test'
+      ...
+    # Subtest: all 14 website service identifiers accepted and answer labels persisted
+    ok 5 - all 14 website service identifiers accepted and answer labels persisted
+      ---
+      duration_ms: 83.380082
+      type: 'test'
+      ...
+    # Subtest: admin can read enquiry and document; unauthenticated and unassigned consultant cannot
+    ok 6 - admin can read enquiry and document; unauthenticated and unassigned consultant cannot
+      ---
+      duration_ms: 16.196114
+      type: 'test'
+      ...
+    # Subtest: blog multipart PUT updates title and retains gallery; POST is rejected
+    ok 7 - blog multipart PUT updates title and retains gallery; POST is rejected
+      ---
+      duration_ms: 19.371498
+      type: 'test'
+      ...
+    # Subtest: testimonial PUT updates review and publication state
+    ok 8 - testimonial PUT updates review and publication state
+      ---
+      duration_ms: 25.041643
+      type: 'test'
+      ...
+    # Subtest: task is linked to assessment and title edit persists
+    ok 9 - task is linked to assessment and title edit persists
+      ---
+      duration_ms: 27.582785
+      type: 'test'
+      ...
+    # Subtest: invalid assessment status rejected and override saved
+    ok 10 - invalid assessment status rejected and override saved
+      ---
+      duration_ms: 8.333071
+      type: 'test'
+      ...
+    # Subtest: CRM failure does not remove local lead and is visible to admin
+    ok 11 - CRM failure does not remove local lead and is visible to admin
+      ---
+      duration_ms: 4.144227
+      type: 'test'
+      ...
+    # Subtest: Zoho success sends ISO date, configured field names and attachment; retry skips uploaded document
+    ok 12 - Zoho success sends ISO date, configured field names and attachment; retry skips uploaded document
+      ---
+      duration_ms: 12.112856
+      type: 'test'
+      ...
+    1..12
+ok 1 - Stanstead API integration (mock persistence)
+  ---
+  duration_ms: 381.38556
+  type: 'test'
+  ...
+1..1
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1881.90109
