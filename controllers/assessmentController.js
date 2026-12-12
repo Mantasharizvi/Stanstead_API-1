@@ -123,7 +123,8 @@ export const createAssessment = asyncHandler(async (req, res) => {
   setImmediate(() => {
     Promise.allSettled([
       syncAucwin(assessment),
-      sendTeam(assessment),
+      /* The "New assessment" mail to the team is off by default; set NOTIFY_TEAM_NEW_LEAD=true to receive it again. */
+      ...(process.env.NOTIFY_TEAM_NEW_LEAD === "true" ? [sendTeam(assessment)] : []),
       ...(assessment.emailCopy && !meetingAuto() ? [sendSummary(assessment)] : []) /* auto flow: the summary is inside the confirmation mail */,
       /* thank-you + "arrange a meeting?" on email and WhatsApp */
       startMeetingFlow(assessment),

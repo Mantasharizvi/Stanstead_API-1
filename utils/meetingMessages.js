@@ -140,8 +140,6 @@ export const emailScheduled = (a, c = {}) => {
     `<div style="text-align:center;margin:6px 0 4px">` +
     (isMeet && a.meeting.meetLink ? button(a.meeting.meetLink, "Join Google Meet", { bg: C.meet }) : "") +
     button(gcalLink(a), "Add to calendar", { bg: C.navy }) + `</div>` +
-    p(`<b>What to expect:</b> a short, free conversation about your goals and options. Please keep your passport and any relevant documents handy.`, { size: 14 }) +
-    p(`We will send you reminders ${esc(reminderList())} before the meeting. A calendar invite is attached to this email.`, { size: 13, color: C.muted }) +
     p(`Need another time? <a href="${esc(meetingUrl(a.meeting.token, "/schedule"))}" style="color:${C.meet};font-weight:700">Reschedule your meeting</a>`, { size: 13 });
   return { subject: `Your meeting is scheduled – ${fmtFullIn(when, z)}`, html: shell({ preheader: `${METHOD_LABEL[a.meeting.method]} on ${fmtFullIn(when, z)}`, body, contact: c }), full: true };
 };
@@ -210,16 +208,7 @@ export const emailWelcome = (a, c = {}) => {
         ((r.nextSteps || []).length ? p("<b>Recommended next steps</b>", { size: 14 }) + list(r.nextSteps) : "") +
         (site && a.service ? button(`${site}${a.service}#eligibility`, "View your assessment", { bg: C.navy }) : "")
       : "") +
-    h2("What happens next") +
-    `<table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">` +
-    (book
-      ? step(1, `In about <b>${wait}</b> you will receive an email with a <b>Book a Meeting</b> link for your free consultation.`) +
-        step(2, "Choose a <b>date and time</b> in your own timezone. You will then receive your confirmation with the <b>Google Meet link</b>.") +
-        step(3, `We will send you reminders <b>${esc(reminderList())}</b> before the meeting.`)
-      : step(1, `In about <b>${wait}</b> you will receive an email with your <b>free consultation</b> details, including the date, time and Google Meet link.`) +
-        step(2, "The meeting is set for the <b>next day</b>. You can choose another time from that email if it does not suit you.") +
-        step(3, `We will send you reminders <b>${esc(reminderList())}</b> before the meeting.`)) +
-    `</table>`;
+    "";
   return { subject: `Thank you, ${firstName(a)} – your ${isQuery ? "enquiry" : "assessment"} is confirmed (${a.reference})`, html: shell({ preheader: `We have received your details. ${book ? "A link to book your free consultation" : "Your free consultation invite"} arrives in about ${wait}.`, body, contact: c }), full: true };
 };
 

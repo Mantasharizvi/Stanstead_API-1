@@ -26,5 +26,6 @@ export const createQuery = asyncHandler(async (req,res) => {
   const a = await Assessment.create({reference:`SIS-${year}-${String(counter.seq).padStart(5,'0')}`, kind:'query', service:'/query-form', serviceTitle:scope || 'General enquiry', contact:{fullName:[firstName,middleName,lastName].filter(Boolean).join(' '),email,phone}, answers, attachments, consent:{privacy:true,acceptedAt:new Date(),privacyVersion:'2026-11'}, source:{page:'/query-form', ...(typeof b.source?.page === "string" ? {url:b.source.page.slice(0,2048)} : {})}, answerLabels:{firstName:'First name',middleName:'Middle name',lastName:'Last name',email:'Email',phone:'Phone',dob:'Date of birth',nationality:'Citizenship',residence:'Country of residence',scope:'Interested service',description:'Additional information'}, consultation:{requested:true,requestedAt:new Date()}, status:'consultation_requested'});
   await Promise.allSettled([createFollowUpTask(a,'Consultation requested',2)]);
   res.status(201).json({id:a.id,reference:a.reference});
-  setImmediate(() => Promise.allSettled([syncAucwin(a),sendTeam(a),startMeetingFlow(a)]));
+  /* The "New assessment" mail to the team is off by default; set NOTIFY_TEAM_NEW_LEAD=true to receive it again. */
+  setImmediate(() => Promise.allSettled([syncAucwin(a),...(process.env.NOTIFY_TEAM_NEW_LEAD === 'true' ? [sendTeam(a)] : []),startMeetingFlow(a)]));
 });
